@@ -1,0 +1,315 @@
+{
+  "settings": {
+    "app_name": "DIGIMAX TV PRO",
+    "allow_user_pass": true,
+    "allow_active_code": true,
+    "auto_failover_enabled": true,
+    "failover_interval_sec": 120,
+    "auto_recover_main_host": true,
+    "support_whatsapp": "0530782237",
+    "store_url": "https://digimax2027.com",
+    "marquee_text": "أهلاً بكم في DIGIMAX TV PRO — بث مباشر 4K بدون تقطيع + أحدث الأفلام والمسلسلات وجدول المباريات اليومي"
+  },
+  "servers": [
+    {
+      "id": 1,
+      "server_name": "DIGIMAX 4K VIP (تجريبي جاهز)",
+      "main_host": "https://demo-main.digimax-stream.local",
+      "backup_hosts": [
+        "https://demo-b1.digimax-stream.local",
+        "https://demo-b2.digimax-stream.local",
+        "https://demo-b3.digimax-stream.local",
+        "https://demo-b4.digimax-stream.local",
+        "https://demo-b5.digimax-stream.local",
+        "https://demo-b6.digimax-stream.local"
+      ],
+      "active_host_index": 0,
+      "host_statuses": [
+        {
+          "index": 0,
+          "label": "الهوست الرئيسي",
+          "url": "https://demo-main.digimax-stream.local",
+          "online": true,
+          "latency_ms": 28,
+          "simulated_down": false
+        },
+        {
+          "index": 1,
+          "label": "احتياطي 1",
+          "url": "https://demo-b1.digimax-stream.local",
+          "online": true,
+          "latency_ms": 35,
+          "simulated_down": false
+        },
+        {
+          "index": 2,
+          "label": "احتياطي 2",
+          "url": "https://demo-b2.digimax-stream.local",
+          "online": true,
+          "latency_ms": 41,
+          "simulated_down": false
+        },
+        {
+          "index": 3,
+          "label": "احتياطي 3",
+          "url": "https://demo-b3.digimax-stream.local",
+          "online": true,
+          "latency_ms": 49,
+          "simulated_down": false
+        },
+        {
+          "index": 4,
+          "label": "احتياطي 4",
+          "url": "https://demo-b4.digimax-stream.local",
+          "online": true,
+          "latency_ms": 54,
+          "simulated_down": false
+        },
+        {
+          "index": 5,
+          "label": "احتياطي 5",
+          "url": "https://demo-b5.digimax-stream.local",
+          "online": true,
+          "latency_ms": 62,
+          "simulated_down": false
+        },
+        {
+          "index": 6,
+          "label": "احتياطي 6",
+          "url": "https://demo-b6.digimax-stream.local",
+          "online": true,
+          "latency_ms": 71,
+          "simulated_down": false
+        }
+      ],
+      "is_active": true,
+      "is_demo": true,
+      "priority": 1,
+      "last_checked_at": "2026-12-15T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "server_name": "BARQ TV 4K",
+      "main_host": "http://line.barq-main.example.com:8080",
+      "backup_hosts": [
+        "http://b1.barq-backup.example.com:8080",
+        "http://b2.barq-backup.example.com:8080",
+        "http://b3.barq-backup.example.com:8080",
+        "http://b4.barq-backup.example.com:8080",
+        "http://b5.barq-backup.example.com:8080",
+        "http://b6.barq-backup.example.com:8080"
+      ],
+      "active_host_index": 0,
+      "host_statuses": [],
+      "is_active": true,
+      "is_demo": false,
+      "priority": 2,
+      "last_checked_at": null
+    }
+  ],
+  "activation_codes": [
+    {
+      "id": 1,
+      "code": "DIGI-2026-VIP",
+      "server_id": 1,
+      "xtream_username": "demo_user",
+      "xtream_password": "demo_pass",
+      "customer_name": "حساب تجربة VIP",
+      "device_id": null,
+      "max_devices": 3,
+      "expires_at": "2027-12-31T23:59:59.000Z",
+      "status": "active",
+      "notes": "كود جاهز لتجربة التطبيق والمشغل مباشرة"
+    }
+  ],
+  "teams": [
+    {
+      "id": 1,
+      "name_ar": "الهلال",
+      "name_en": "Al-Hilal",
+      "topic_key": "team_alhilal",
+      "league": "دوري روشن السعودي",
+      "badge_emoji": "🔵"
+    },
+    {
+      "id": 2,
+      "name_ar": "النصر",
+      "name_en": "Al-Nassr",
+      "topic_key": "team_alnassr",
+      "league": "دوري روشن السعودي",
+      "badge_emoji": "🟡"
+    },
+    {
+      "id": 3,
+      "name_ar": "الاتحاد",
+      "name_en": "Al-Ittihad",
+      "topic_key": "team_alittihad",
+      "league": "دوري روشن السعودي",
+      "badge_emoji": "⚫"
+    },
+    {
+      "id": 4,
+      "name_ar": "الأهلي السعودي",
+      "name_en": "Al-Ahli",
+      "topic_key": "team_alahli_ksa",
+      "league": "دوري روشن السعودي",
+      "badge_emoji": "🟢"
+    },
+    {
+      "id": 5,
+      "name_ar": "الشباب",
+      "name_en": "Al-Shabab",
+      "topic_key": "team_alshabab",
+      "league": "دوري روشن السعودي",
+      "badge_emoji": "⚪"
+    },
+    {
+      "id": 6,
+      "name_ar": "ريال مدريد",
+      "name_en": "Real Madrid",
+      "topic_key": "team_real_madrid",
+      "league": "الدوري الإسباني",
+      "badge_emoji": "👑"
+    },
+    {
+      "id": 7,
+      "name_ar": "برشلونة",
+      "name_en": "Barcelona",
+      "topic_key": "team_barcelona",
+      "league": "الدوري الإسباني",
+      "badge_emoji": "🔴"
+    },
+    {
+      "id": 8,
+      "name_ar": "ليفربول",
+      "name_en": "Liverpool",
+      "topic_key": "team_liverpool",
+      "league": "الدوري الإنجليزي",
+      "badge_emoji": "🦅"
+    },
+    {
+      "id": 9,
+      "name_ar": "مانشستر سيتي",
+      "name_en": "Manchester City",
+      "topic_key": "team_man_city",
+      "league": "الدوري الإنجليزي",
+      "badge_emoji": "🩵"
+    },
+    {
+      "id": 10,
+      "name_ar": "أرسنال",
+      "name_en": "Arsenal",
+      "topic_key": "team_arsenal",
+      "league": "الدوري الإنجليزي",
+      "badge_emoji": "🎯"
+    },
+    {
+      "id": 11,
+      "name_ar": "بايرن ميونخ",
+      "name_en": "Bayern Munich",
+      "topic_key": "team_bayern",
+      "league": "الدوري الألماني",
+      "badge_emoji": "🛡️"
+    },
+    {
+      "id": 12,
+      "name_ar": "الأهلي المصري",
+      "name_en": "Al Ahly SC",
+      "topic_key": "team_alahly_eg",
+      "league": "الدوري المصري",
+      "badge_emoji": "🦁"
+    }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "home_team": "الهلال",
+      "away_team": "النصر",
+      "home_team_topic": "team_alhilal",
+      "away_team_topic": "team_alnassr",
+      "league_name": "دوري روشن السعودي",
+      "match_time": "2026-12-15T20:00:00+03:00",
+      "channel_keyword": "SSC 1",
+      "status": "live",
+      "score": "2 - 1",
+      "is_featured": true,
+      "notify_sent": false
+    },
+    {
+      "id": 2,
+      "home_team": "ريال مدريد",
+      "away_team": "برشلونة",
+      "home_team_topic": "team_real_madrid",
+      "away_team_topic": "team_barcelona",
+      "league_name": "كلاسيكو الدوري الإسباني",
+      "match_time": "2026-12-15T22:30:00+03:00",
+      "channel_keyword": "beIN Sports 1",
+      "status": "upcoming",
+      "score": "0 - 0",
+      "is_featured": true,
+      "notify_sent": false
+    },
+    {
+      "id": 3,
+      "home_team": "الاتحاد",
+      "away_team": "الأهلي السعودي",
+      "home_team_topic": "team_alittihad",
+      "away_team_topic": "team_alahli_ksa",
+      "league_name": "دوري روشن السعودي",
+      "match_time": "2026-12-16T19:45:00+03:00",
+      "channel_keyword": "SSC Extra 1",
+      "status": "upcoming",
+      "score": "0 - 0",
+      "is_featured": false,
+      "notify_sent": false
+    },
+    {
+      "id": 4,
+      "home_team": "ليفربول",
+      "away_team": "مانشستر سيتي",
+      "home_team_topic": "team_liverpool",
+      "away_team_topic": "team_man_city",
+      "league_name": "الدوري الإنجليزي الممتاز",
+      "match_time": "2026-12-16T22:00:00+03:00",
+      "channel_keyword": "beIN Sports 2",
+      "status": "upcoming",
+      "score": "0 - 0",
+      "is_featured": true,
+      "notify_sent": false
+    }
+  ],
+  "offers_events": [
+    {
+      "id": 1,
+      "title": "باقة DIGIMAX السنوية + 3 أشهر مجاناً",
+      "subtitle": "استمتع بجميع الدوريات العالمية والأفلام والمسلسلات بجودة 4K مع التبديل التلقائي للسيرفرات",
+      "badge_text": "عرض الموسم",
+      "category": "offer",
+      "cta_text": "تواصل واتساب للتفعيل",
+      "cta_url": "https://digimax2027.com",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "title": "تغطية خاصة لديربي الرياض وكلاسيكو الأرض الليلة",
+      "subtitle": "قنوات 4K احتياطية مخصصة لضمان ثبات البث طوال 90 دقيقة بدون أي تقطيع",
+      "badge_text": "حدث مهم",
+      "category": "event",
+      "cta_text": "اذهب لجدول المباريات",
+      "cta_url": "#matches",
+      "is_active": true
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "title": "🔥 انطلقت الآن: الهلال × النصر",
+      "body": "شاهد ديربي الرياض مباشرة بجودة 4K على قناة SSC 1 — اضغط للمشاهدة الفورية!",
+      "target_topic": "all",
+      "type": "match",
+      "channel_keyword": "SSC 1",
+      "action_url": "",
+      "created_at": "2026-12-15T08:30:00.000Z"
+    }
+  ]
+}

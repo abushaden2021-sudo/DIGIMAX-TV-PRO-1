@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم DIGIMAX TV PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #050914;
+      --navy-900: #091024;
+      --navy-800: #111C3A;
+      --navy-700: #1A284F;
+      --orange: #FF6B00;
+      --orange-hover: #FF8524;
+      --gold: #D4AF37;
+      --gold-light: #F5D76E;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --success: #10B981;
+      --danger: #EF4444;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #111E40 0%, var(--navy-950) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    /* Login Screen */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(17, 28, 58, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+    .crown-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .brand-title span { color: var(--orange); }
+    .brand-sub {
+      color: var(--gold-light);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    /* Layout */
+    #appShell { display: none; min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 265px;
+      background: rgba(9, 16, 36, 0.96);
+      border-left: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .nav-btn:hover { background: rgba(255, 107, 0, 0.12); color: var(--text); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(255,107,0,0.22), rgba(212,175,55,0.12));
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .main {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-x: hidden;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--gold), var(--orange));
+    }
+    .stat-label { color: var(--muted); font-size: 13px; }
+    .stat-val { font-size: 28px; font-weight: 900; color: #fff; margin-top: 4px; }
+    .card {
+      background: rgba(17, 28, 58, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--gold-light); margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: var(--navy-900);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--orange); }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), #E55A00); color: #fff; }
+    .btn-primary:hover { background: var(--orange-hover); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #B68F21); color: #050914; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .btn-danger { background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.45); color: #FCA5A5; }
+    .btn-success { background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.45); color: #6EE7B7; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .badge-red { background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+    .badge-gold { background: rgba(212,175,55,0.2); color: var(--gold-light); border: 1px solid var(--gold); }
+    .badge-orange { background: rgba(255,107,0,0.2); color: #FDBA74; border: 1px solid var(--orange); }
+    .host-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(9, 16, 36, 0.72);
+      border: 1px solid rgba(148,163,184,0.15);
+      margin-bottom: 8px;
+    }
+    .host-row.active-host {
+      border-color: var(--gold);
+      background: linear-gradient(90deg, rgba(212,175,55,0.12), rgba(9,16,36,0.9));
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; text-align: right; border-bottom: 1px solid rgba(148,163,184,0.14); }
+    th { color: var(--gold-light); font-weight: 800; background: rgba(9,16,36,0.5); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: var(--navy-800);
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      z-index: 9999;
+      display: none;
+      font-weight: 700;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--navy-900);
+      border: 1px solid rgba(148,163,184,0.15);
+      margin-bottom: 10px;
+    }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--orange); cursor: pointer; }
+    @media (max-width: 860px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شاشة دخول لوحة التحكم -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="crown-logo">
+      <svg width="56" height="40" viewBox="0 0 64 46" fill="none">
+        <path d="M6 38L2 12L19 23L32 4L45 23L62 12L58 38H6Z" fill="url(#crownGrad)" stroke="#FFF3C4" stroke-width="2"/>
+        <rect x="6" y="40" width="52" height="5" rx="2.5" fill="#D4AF37"/>
+        <defs>
+          <linearGradient id="crownGrad" x1="2" y1="4" x2="62" y2="38" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#F5D76E"/>
+            <stop offset="0.5" stop-color="#D4AF37"/>
+            <stop offset="1" stop-color="#FF6B00"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand-title">DIGIMAX <span>TV PRO</span></div>
+      <div class="brand-sub">لوحة تحكم المشغل المستقلة والربط الآلي</div>
+    </div>
+    <div style="text-align:right; margin-top: 18px;">
+      <label>اسم مستخدم الإدارة</label>
+      <input id="loginUser" value="admin" placeholder="admin" />
+      <label style="margin-top:12px;">كلمة المرور</label>
+      <input id="loginPass" type="password" value="digimax2026" placeholder="••••••••" />
+      <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:18px; padding:13px;" onclick="adminLogin()">
+        تسجيل الدخول للوحة التحكم
+      </button>
+      <p id="loginErr" style="color:#FCA5A5; font-size:13px; margin-top:10px; text-align:center;"></p>
+      <div style="margin-top:14px; font-size:12px; color:var(--muted); text-align:center;">
+        بيانات التجربة الافتراضية: <b>admin</b> / <b>digimax2026</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- واجهة لوحة التحكم الكاملة -->
+<div id="appShell">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="crown-logo" style="margin-bottom:16px;">
+        <svg width="42" height="30" viewBox="0 0 64 46" fill="none">
+          <path d="M6 38L2 12L19 23L32 4L45 23L62 12L58 38H6Z" fill="#D4AF37" stroke="#F5D76E" stroke-width="2"/>
+        </svg>
+        <div class="brand-title" style="font-size:20px;">DIGIMAX <span>PRO</span></div>
+        <div class="brand-sub">لوحة التحكم المستقلة</div>
+      </div>
+
+      <button class="nav-btn active" onclick="showTab('dashboard', this)">📊 الرئيسية والإحصائيات</button>
+      <button class="nav-btn" onclick="showTab('servers', this)">🖥️ السيرفرات والـ 7 هوستات</button>
+      <button class="nav-btn" onclick="showTab('codes', this)">🎟️ أكواد الأكتف</button>
+      <button class="nav-btn" onclick="showTab('matches', this)">⚽ جدول المباريات والفرق</button>
+      <button class="nav-btn" onclick="showTab('offers', this)">🔥 العروض والأحداث المهمة</button>
+      <button class="nav-btn" onclick="showTab('notifications', this)">🔔 مركز الإشعارات الفورية</button>
+      <button class="nav-btn" onclick="showTab('settings', this)">⚙️ إعدادات الدخول والنظام</button>
+
+      <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+        <a href="/player" target="_blank" class="btn btn-gold" style="justify-content:center;">📺 فتح تجربة التطبيق الآن</a>
+        <button class="btn btn-outline" style="justify-content:center;" onclick="logout()">تسجيل خروج</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle" style="margin:0; font-size:22px;">نظرة عامة على النظام</h2>
+          <span style="color:var(--muted); font-size:13px;">الهوست مسؤول عن جلب البث والأفلام والمسلسلات — واللوحة تدير التبديل الآلي والأكواد والإشعارات</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="checkAllServersNow()">🔄 فحص كل الهوستات الآن</button>
+          <a href="/player" target="_blank" class="btn btn-primary">▶️ تجربة التطبيق (Player)</a>
+        </div>
+      </div>
+
+      <!-- 1. الرئيسية -->
+      <section id="tab-dashboard" class="section active">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">دليل التجربة السريعة للنظام</h3>
+          </div>
+          <div class="grid-3">
+            <div class="stat-card">
+              <div class="badge badge-gold">الخطوة 1</div>
+              <h4>اختبار التبديل الآلي للهوستات</h4>
+              <p style="font-size:13px; color:var(--muted);">اذهب إلى تبويب <b>السيرفرات</b> واضغط زر «محاكاة سقوط» بجانب الهوست الرئيسي، ستلاحظ انتقال السيرفر آلياً إلى «احتياطي 1» ثم «احتياطي 2» تلقائياً!</p>
+            </div>
+            <div class="stat-card">
+              <div class="badge badge-orange">الخطوة 2</div>
+              <h4>تجربة دخول العميل والمشغل</h4>
+              <p style="font-size:13px; color:var(--muted);">اضغط زر <b>فتح تجربة التطبيق</b> وجرب الدخول بكود الأكتف الجاهز <b>DIGI-2026-VIP</b> أو عبر اسم المستخدم وكلمة المرور.</p>
+            </div>
+            <div class="stat-card">
+              <div class="badge badge-green">الخطوة 3</div>
+              <h4>إشعارات المباريات الحية</h4>
+              <p style="font-size:13px; color:var(--muted);">أبقِ نافذة التطبيق مفتوحة، ثم اضغط <b>إرسال تنبيه للمباراة</b> من قسم المباريات ليظهر الإشعار فوراً داخل التطبيق مع زر المشاهدة المباشرة!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. السيرفرات (عدد غير محدود + 1 رئيسي + 6 احتياطية) -->
+      <section id="tab-servers" class="section">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">➕ إضافة سيرفر جديد (بعدد غير محدود)</h3>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>اسم السيرفر (يظهر للعميل)</label>
+              <input id="srvName" placeholder="مثال: HULK TV 4K أو EAGLE TV" />
+            </div>
+            <div>
+              <label>الهوست الرئيسي (Main Host)</label>
+              <input id="srvMain" placeholder="http://main-host.com:8080" />
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:12px;">
+            <div><label>هوست احتياطي 1</label><input id="srvB1" placeholder="http://backup1.com:8080" /></div>
+            <div><label>هوست احتياطي 2</label><input id="srvB2" placeholder="http://backup2.com:8080" /></div>
+            <div><label>هوست احتياطي 3</label><input id="srvB3" placeholder="http://backup3.com:8080" /></div>
+            <div><label>هوست احتياطي 4</label><input id="srvB4" placeholder="http://backup4.com:8080" /></div>
+            <div><label>هوست احتياطي 5</label><input id="srvB5" placeholder="http://backup5.com:8080" /></div>
+            <div><label>هوست احتياطي 6</label><input id="srvB6" placeholder="http://backup6.com:8080" /></div>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="addServer()">💾 حفظ السيرفر وفحص الهوستات</button>
+            <span style="font-size:12px; color:var(--muted);">يتم ربط الهوست الرئيسي بالـ 6 هوستات الاحتياطية تلقائياً وتبديلها عند أي عطل.</span>
+          </div>
+        </div>
+
+        <div id="serversList"></div>
+      </section>
+
+      <!-- 3. أكواد الأكتف -->
+      <section id="tab-codes" class="section">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎟️ إنشاء كود أكتف (فردي أو بالجملة)</h3>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label>السيرفر المرتبط</label>
+              <select id="codeServerId"></select>
+            </div>
+            <div>
+              <label>كود مخصص (اتركه فارغاً للتوليد التلقائي)</label>
+              <input id="codeCustom" placeholder="DIGI-XXXX-XXXX" />
+            </div>
+            <div>
+              <label>اسم العميل (اختياري)</label>
+              <input id="codeCustomer" placeholder="أحمد محمد" />
+            </div>
+            <div>
+              <label>اسم مستخدم Xtream في الهوست</label>
+              <input id="codeXUser" placeholder="user123" />
+            </div>
+            <div>
+              <label>كلمة مرور Xtream في الهوست</label>
+              <input id="codeXPass" placeholder="pass123" />
+            </div>
+            <div>
+              <label>تاريخ الانتهاء</label>
+              <input id="codeExpiry" type="date" value="2027-12-31" />
+            </div>
+            <div>
+              <label>عدد الأكواد للتوليد</label>
+              <input id="codeCount" type="number" min="1" max="50" value="1" />
+            </div>
+            <div>
+              <label>أقصى عدد أجهزة</label>
+              <input id="codeMaxDev" type="number" min="1" max="10" value="1" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="createCode()">⚡ توليد وحفظ الكود</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">قائمة أكواد التفعيل</h3></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>كود الأكتف</th>
+                  <th>السيرفر</th>
+                  <th>العميل</th>
+                  <th>بيانات الهوست</th>
+                  <th>الجهاز المرتبط</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="codesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. المباريات والفرق -->
+      <section id="tab-matches" class="section">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">⚽ إضافة مباراة جديدة لجدول التطبيق</h3></div>
+          <div class="grid-3">
+            <div>
+              <label>الفريق الأول (صاحب الأرض)</label>
+              <select id="mHomeSelect"></select>
+            </div>
+            <div>
+              <label>الفريق الثاني (الضيف)</label>
+              <select id="mAwaySelect"></select>
+            </div>
+            <div>
+              <label>البطولة</label>
+              <input id="mLeague" placeholder="دوري روشن السعودي / دوري أبطال أوروبا" />
+            </div>
+            <div>
+              <label>موعد المباراة</label>
+              <input id="mTime" type="datetime-local" />
+            </div>
+            <div>
+              <label>كلمة البحث عن القناة الناقلة بالهوست</label>
+              <input id="mChannel" placeholder="SSC 1 أو beIN Sports 1" value="SSC 1" />
+            </div>
+            <div>
+              <label>حالة المباراة</label>
+              <select id="mStatus">
+                <option value="upcoming">قريباً</option>
+                <option value="live">مباشر الآن</option>
+                <option value="finished">انتهت</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="btn btn-primary" onclick="addMatch()">➕ إضافة المباراة للجدول</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">جدول المباريات الحالية</h3></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>المباراة</th>
+                  <th>البطولة</th>
+                  <th>الموعد</th>
+                  <th>القناة</th>
+                  <th>الحالة</th>
+                  <th>إشعارات وإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="matchesTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">🛡️ إدارة قائمة الفرق (لاختيار الفريق المفضل للعميل)</h3></div>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div><label>اسم الفريق بالعربي</label><input id="tAr" placeholder="مثال: باريس سان جيرمان" /></div>
+            <div><label>مفتاح الإشعار (Topic)</label><input id="tTopic" placeholder="team_psg" /></div>
+            <div><label>الدوري</label><input id="tLeague" placeholder="الدوري الفرنسي" /></div>
+          </div>
+          <button class="btn btn-gold" onclick="addTeam()">➕ إضافة فريق جديد</button>
+          <div id="teamsChips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- 5. العروض والأحداث المهمة -->
+      <section id="tab-offers" class="section">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">🔥 إضافة عرض أو حدث مهم داخل التطبيق</h3></div>
+          <div class="grid-2">
+            <div><label>العنوان الرئيسي</label><input id="oTitle" placeholder="خصم 30% على تجديد الاشتراك السنوي" /></div>
+            <div><label>الشارة (Badge)</label><input id="oBadge" value="عرض خاص" /></div>
+            <div><label>التفاصيل</label><input id="oSub" placeholder="اشترك الآن واحصل على شهرين مجاناً..." /></div>
+            <div>
+              <label>التصنيف</label>
+              <select id="oCat">
+                <option value="offer">عرض وتخفيض</option>
+                <option value="event">حدث رياضي / مهم</option>
+                <option value="announcement">تنويه إداري</option>
+              </select>
+            </div>
+            <div><label>نص الزر</label><input id="oCtaText" value="تواصل الآن" /></div>
+            <div><label>رابط الزر (موقع أو واتساب)</label><input id="oCtaUrl" value="https://digimax2027.com" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="addOffer()">➕ نشر العرض في التطبيق</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">العروض والأحداث النشطة</h3></div>
+          <div id="offersList"></div>
+        </div>
+      </section>
+
+      <!-- 6. الإشعارات الفورية -->
+      <section id="tab-notifications" class="section">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">🔔 إرسال إشعار فوري داخل التطبيق (و FCM)</h3></div>
+          <div class="grid-2">
+            <div><label>عنوان الإشعار</label><input id="nTitle" placeholder="🔥 عرض حصري أو بداية مباراة" /></div>
+            <div>
+              <label>الجمهور المستهدف</label>
+              <select id="nTarget"></select>
+            </div>
+            <div style="grid-column: 1 / -1;"><label>نص الإشعار</label><textarea id="nBody" rows="2" placeholder="اكتب تفاصيل الإشعار هنا..."></textarea></div>
+            <div>
+              <label>نوع الإشعار</label>
+              <select id="nType">
+                <option value="match">مباراة</option>
+                <option value="offer">عرض خاص</option>
+                <option value="event">حدث مهم</option>
+                <option value="system">إشعار نظام</option>
+              </select>
+            </div>
+            <div>
+              <label>القناة الناقلة للفتح التلقائي (اختياري)</label>
+              <input id="nChannel" placeholder="مثال: SSC 1 أو beIN Sports 1" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="sendNotification()">🚀 إرسال الإشعار الآن لجميع المتصلين</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">سجل الإشعارات المرسلة</h3></div>
+          <div id="notifsList"></div>
+        </div>
+      </section>
+
+      <!-- 7. إعدادات النظام -->
+      <section id="tab-settings" class="section">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">⚙️ التحكم بطرق دخول العميل والربط الآلي</h3></div>
+          <div class="switch-row">
+            <div><b>السماح بالدخول عبر (اسم المستخدم + كلمة المرور)</b><div style="font-size:12px; color:var(--muted);">يختار العميل السيرفر بالاسم ثم يدخل بياناته</div></div>
+            <input type="checkbox" id="setAllowUserPass" />
+          </div>
+          <div class="switch-row">
+            <div><b>السماح بالدخول عبر (كود أكتف فقط)</b><div style="font-size:12px; color:var(--muted);">يكتفي العميل بإدخال كود التفعيل لتنزيل الإعدادات تلقائياً</div></div>
+            <input type="checkbox" id="setAllowCode" />
+          </div>
+          <div class="switch-row">
+            <div><b>تفعيل الربط والتبديل الآلي بين الهوستات (Auto-Failover)</b><div style="font-size:12px; color:var(--muted);">فحص دوري تلقائي والتبديل للهوست الاحتياطي عند أي سقوط</div></div>
+            <input type="checkbox" id="setAutoFailover" />
+          </div>
+          <div class="switch-row">
+            <div><b>العودة التلقائية للهوست الرئيسي فور تعافيه</b><div style="font-size:12px; color:var(--muted);">إعادة التوجيه للهوست الرئيسي عندما يعود للعمل</div></div>
+            <input type="checkbox" id="setAutoRecover" />
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div><label>فترة الفحص التلقائي (بالثواني)</label><input id="setInterval" type="number" min="15" /></div>
+            <div><label>رقم واتساب الدعم والطلبات</label><input id="setWhatsapp" /></div>
+            <div><label>رابط المتجر</label><input id="setStoreUrl" /></div>
+            <div><label>الشريط الإخباري داخل التطبيق</label><input id="setMarquee" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px;" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  let TOKEN = localStorage.getItem('digimax_admin_token') || '';
+  let STATE = { servers: [], codes: [], teams: [], matches: [], offers: [], notifications: [], settings: {} };
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 3500);
+  }
+
+  async function api(url, opts = {}) {
+    const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+    if (TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+    const res = await fetch(url, { ...opts, headers });
+    const data = await res.json();
+    if (res.status === 401) {
+      logout();
+      throw new Error('انتهت الجلسة');
+    }
+    if (!data.success) throw new Error(data.message || 'حدث خطأ');
+    return data;
+  }
+
+  async function adminLogin() {
+    const username = document.getElementById('loginUser').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+    document.getElementById('loginErr').textContent = '';
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      TOKEN = data.token;
+      localStorage.setItem('digimax_admin_token', TOKEN);
+      initApp();
+    } catch (e) {
+      document.getElementById('loginErr').textContent = e.message;
+    }
+  }
+
+  function logout() {
+    TOKEN = '';
+    localStorage.removeItem('digimax_admin_token');
+    document.getElementById('appShell').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+
+  function showTab(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    if (btn) btn.classList.add('active');
+    const titles = {
+      dashboard: 'نظرة عامة على النظام',
+      servers: 'إدارة السيرفرات والـ 7 هوستات (الربط الآلي)',
+      codes: 'إدارة أكواد الأكتف (Active Codes)',
+      matches: 'جدول المباريات والفرق المفضلة',
+      offers: 'العروض والأحداث المهمة',
+      notifications: 'مركز الإشعارات الفورية داخل التطبيق',
+      settings: 'إعدادات التطبيق وطرق الدخول'
+    };
+    document.getElementById('pageTitle').textContent = titles[name] || '';
+  }
+
+  async function initApp() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appShell').style.display = 'block';
+    await refreshAll();
+  }
+
+  async function refreshAll() {
+    try {
+      const [dash, srvs, codes, teams, matches, offers, notifs] = await Promise.all([
+        api('/api/admin/dashboard'),
+        api('/api/admin/servers'),
+        api('/api/admin/codes'),
+        api('/api/admin/teams'),
+        api('/api/admin/matches'),
+        api('/api/admin/offers'),
+        api('/api/admin/notifications')
+      ]);
+      STATE = {
+        stats: dash.stats,
+        settings: dash.settings,
+        servers: srvs.servers,
+        codes: codes.codes,
+        teams: teams.teams,
+        matches: matches.matches,
+        offers: offers.offers,
+        notifications: notifs.notifications
+      };
+      renderDashboard();
+      renderServers();
+      renderCodes();
+      renderMatchesAndTeams();
+      renderOffers();
+      renderNotifications();
+      renderSettings();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function renderDashboard() {
+    const s = STATE.stats;
+    document.getElementById('statsGrid').innerHTML = `
+      <div class="stat-card"><div class="stat-label">السيرفرات المفعّلة</div><div class="stat-val">${s.active_servers} / ${s.servers_count}</div></div>
+      <div class="stat-card"><div class="stat-label">إجمالي الهوستات المربوطة</div><div class="stat-val">${s.total_hosts}</div></div>
+      <div class="stat-card"><div class="stat-label">أكواد الأكتف النشطة</div><div class="stat-val">${s.active_codes} / ${s.codes_count}</div></div>
+      <div class="stat-card"><div class="stat-label">المباريات (مباشر الآن)</div><div class="stat-val">${s.matches_count} <span style="font-size:14px;color:var(--orange);">(${s.live_matches} مباشر)</span></div></div>
+      <div class="stat-card"><div class="stat-label">العروض والأحداث</div><div class="stat-val">${s.offers_count}</div></div>
+      <div class="stat-card"><div class="stat-label">تطبيقات متصلة الآن (بث إشعارات)</div><div class="stat-val" style="color:var(--success);">${s.connected_clients}</div></div>
+    `;
+  }
+
+  function renderServers() {
+    const container = document.getElementById('serversList');
+    const codeSelect = document.getElementById('codeServerId');
+    codeSelect.innerHTML = STATE.servers.map(s => `<option value="${s.id}">${s.server_name}</option>`).join('');
+
+    container.innerHTML = STATE.servers.map(srv => {
+      const backups = srv.backup_hosts || [];
+      const hosts = [
+        { index: 0, label: 'الهوست الرئيسي', url: srv.main_host },
+        ...[0,1,2,3,4,5].map(i => ({ index: i + 1, label: `احتياطي ${i + 1}`, url: backups[i] || '' }))
+      ];
+
+      const hostRowsHtml = hosts.map(h => {
+        const st = (srv.host_statuses || []).find(x => x.index === h.index);
+        const isActiveHost = srv.active_host_index === h.index;
+        const online = st ? st.online : null;
+        const statusBadge = !h.url
+          ? `<span class="badge" style="background:rgba(148,163,184,0.15);color:#94A3B8;">غير مضاف</span>`
+          : online === true
+            ? `<span class="badge badge-green">● متصل (${st.latency_ms || 0}ms)</span>`
+            : online === false
+              ? `<span class="badge badge-red">● متوقف</span>`
+              : `<span class="badge badge-orange">بانتظار الفحص</span>`;
+
+        const simBtn = srv.is_demo && h.url
+          ? `<button class="btn btn-sm ${st && st.simulated_down ? 'btn-success' : 'btn-danger'}" onclick="simulateHost(${srv.id}, ${h.index}, ${!(st && st.simulated_down)})">
+               ${st && st.simulated_down ? 'تشغيل الهوست' : 'محاكاة سقوط الهوست'}
+             </button>`
+          : '';
+
+        return `
+          <div class="host-row ${isActiveHost ? 'active-host' : ''}">
+            <div>
+              <strong style="color:${isActiveHost ? 'var(--gold-light)' : '#fff'}">${h.label}</strong>
+              ${isActiveHost ? '<span class="badge badge-gold" style="margin-right:6px;">★ الهوست العامل حالياً</span>' : ''}
+              <div style="font-size:12px; color:var(--muted); direction:ltr; text-align:right;">${h.url || '—'}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              ${statusBadge}
+              ${simBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" style="display:inline;">🖥️ ${srv.server_name}</h3>
+              ${srv.is_demo ? '<span class="badge badge-orange" style="margin-right:8px;">سيرفر تجريبي تفاعلي</span>' : ''}
+              <span class="badge ${srv.is_active ? 'badge-green' : 'badge-red'}" style="margin-right:6px;">${srv.is_active ? 'مفعّل' : 'معطّل'}</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" onclick="checkServer(${srv.id})">🔄 فحص فوري وتبديل آلي</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleServer(${srv.id}, ${!srv.is_active})">${srv.is_active ? 'تعطيل' : 'تفعيل'}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteServer(${srv.id})">حذف</button>
+            </div>
+          </div>
+          ${hostRowsHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function addServer() {
+    try {
+      await api('/api/admin/servers', {
+        method: 'POST',
+        body: JSON.stringify({
+          server_name: document.getElementById('srvName').value,
+          main_host: document.getElementById('srvMain').value,
+          backup_hosts: [
+            document.getElementById('srvB1').value,
+            document.getElementById('srvB2').value,
+            document.getElementById('srvB3').value,
+            document.getElementById('srvB4').value,
+            document.getElementById('srvB5').value,
+            document.getElementById('srvB6').value
+          ]
+        })
+      });
+      ['srvName','srvMain','srvB1','srvB2','srvB3','srvB4','srvB5','srvB6'].forEach(id => document.getElementById(id).value = '');
+      toast('تمت إضافة السيرفر وفحص الهوستات بنجاح ✅');
+      await refreshAll();
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
+  async function checkServer(id) {
+    toast('جاري فحص الهوست الرئيسي والـ 6 هوستات الاحتياطية...');
+    await api(`/api/admin/servers/${id}/check`, { method: 'POST' });
+    await refreshAll();
+    toast('تم الفحص وتحديث الهوست العامل آلياً ✅');
+  }
+
+  async function checkAllServersNow() {
+    toast('جاري فحص جميع السيرفرات...');
+    await api('/api/admin/servers/check-all', { method: 'POST' });
+    await refreshAll();
+    toast('اكتمل فحص جميع السيرفرات ✅');
+  }
+
+  async function simulateHost(serverId, hostIndex, down) {
+    await api(`/api/admin/servers/${serverId}/simulate-host`, {
+      method: 'POST',
+      body: JSON.stringify({ host_index: hostIndex, simulated_down: down })
+    });
+    await refreshAll();
+    toast(down ? '⚡ تم إسقاط الهوست — لاحظ التحويل الآلي الفوري للهوست الاحتياطي!' : '✅ تمت إعادة تشغيل الهوست وتحديث المسار الآلي');
+  }
+
+  async function toggleServer(id, isActive) {
+    await api(`/api/admin/servers/${id}`, { method: 'PUT', body: JSON.stringify({ is_active: isActive }) });
+    await refreshAll();
+  }
+
+  async function deleteServer(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا السيرفر؟')) return;
+    await api(`/api/admin/servers/${id}`, { method: 'DELETE' });
+    await refreshAll();
+    toast('تم حذف السيرفر');
+  }
+
+  function renderCodes() {
+    document.getElementById('codesTable').innerHTML = STATE.codes.map(c => `
+      <tr>
+        <td><strong style="color:var(--gold-light); direction:ltr; display:inline-block;">${c.code}</strong></td>
+        <td>${c.server_name}</td>
+        <td>${c.customer_name || '—'}</td>
+        <td style="direction:ltr; text-align:right; color:var(--muted);">${c.xtream_username} / ••••</td>
+        <td>${c.device_id ? `<span class="badge badge-orange">${c.device_id.slice(0,12)}</span>` : '<span class="badge badge-green">غير مقيد بعد</span>'}</td>
+        <td><span class="badge ${c.status === 'active' ? 'badge-green' : 'badge-red'}">${c.status}</span></td>
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${c.code}'); toast('تم نسخ الكود: ${c.code}')">نسخ</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDevice(${c.id})">فك الجهاز</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCode(${c.id})">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function createCode() {
+    try {
+      await api('/api/admin/codes', {
+        method: 'POST',
+        body: JSON.stringify({
+          server_id: document.getElementById('codeServerId').value,
+          code: document.getElementById('codeCustom').value,
+          customer_name: document.getElementById('codeCustomer').value,
+          xtream_username: document.getElementById('codeXUser').value,
+          xtream_password: document.getElementById('codeXPass').value,
+          expires_at: document.getElementById('codeExpiry').value ? document.getElementById('codeExpiry').value + 'T23:59:59Z' : null,
+          count: document.getElementById('codeCount').value,
+          max_devices: document.getElementById('codeMaxDev').value
+        })
+      });
+      document.getElementById('codeCustom').value = '';
+      toast('تم إنشاء كود التفعيل بنجاح 🎟️');
+      await refreshAll();
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
+  async function resetDevice(id) {
+    await api(`/api/admin/codes/${id}/reset-device`, { method: 'POST' });
+    await refreshAll();
+    toast('تم فك ارتباط الجهاز بنجاح');
+  }
+
+  async function deleteCode(id) {
+    await api(`/api/admin/codes/${id}`, { method: 'DELETE' });
+    await refreshAll();
+  }
+
+  function renderMatchesAndTeams() {
+    const teamOpts = STATE.teams.map(t => `<option value="${t.topic_key}" data-name="${t.name_ar}">${t.badge_emoji} ${t.name_ar} (${t.league})</option>`).join('');
+    document.getElementById('mHomeSelect').innerHTML = teamOpts;
+    document.getElementById('mAwaySelect').innerHTML = teamOpts;
+    if (STATE.teams.length > 1) document.getElementById('mAwaySelect').selectedIndex = 1;
+
+    document.getElementById('nTarget').innerHTML = `<option value="all">🌍 جميع مستخدمي التطبيق</option>` + teamOpts;
+
+    document.getElementById('teamsChips').innerHTML = STATE.teams.map(t => `
+      <span class="badge badge-gold" style="padding:7px 12px; font-size:13px;">
+        ${t.badge_emoji} ${t.name_ar} <small style="opacity:0.75">(${t.topic_key})</small>
+      </span>
+    `).join('');
+
+    document.getElementById('matchesTable').innerHTML = STATE.matches.map(m => `
+      <tr>
+        <td><b>${m.home_team}</b> <span style="color:var(--orange)">×</span> <b>${m.away_team}</b></td>
+        <td>${m.league_name}</td>
+        <td style="font-size:12px;">${new Date(m.match_time).toLocaleString('ar-SA')}</td>
+        <td><span class="badge badge-gold">${m.channel_keyword}</span></td>
+        <td>
+          <span class="badge ${m.status === 'live' ? 'badge-red' : m.status === 'upcoming' ? 'badge-orange' : 'badge-green'}">
+            ${m.status === 'live' ? '🔴 مباشر' : m.status === 'upcoming' ? '⏳ قريباً' : '✅ انتهت'}
+          </span>
+        </td>
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="notifyMatch(${m.id}, 'teams')">🔔 تنبيه مشجعي الفريقين</button>
+          <button class="btn btn-gold btn-sm" onclick="notifyMatch(${m.id}, 'all')">📢 تنبيه للكل</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteMatch(${m.id})">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function addMatch() {
+    const hSel = document.getElementById('mHomeSelect');
+    const aSel = document.getElementById('mAwaySelect');
+    const homeName = hSel.options[hSel.selectedIndex].dataset.name;
+    const awayName = aSel.options[aSel.selectedIndex].dataset.name;
+    try {
+      await api('/api/admin/matches', {
+        method: 'POST',
+        body: JSON.stringify({
+          home_team: homeName,
+          away_team: awayName,
+          home_team_topic: hSel.value,
+          away_team_topic: aSel.value,
+          league_name: document.getElementById('mLeague').value || 'مباراة اليوم',
+          match_time: document.getElementById('mTime').value || new Date().toISOString(),
+          channel_keyword: document.getElementById('mChannel').value || 'SSC 1',
+          status: document.getElementById('mStatus').value
+        })
+      });
+      toast('تمت إضافة المباراة إلى الجدول ⚽');
+      await refreshAll();
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
+  async function notifyMatch(id, target) {
+    await api(`/api/admin/matches/${id}/notify`, { method: 'POST', body: JSON.stringify({ target }) });
+    await refreshAll();
+    toast('🚀 تم إرسال إشعار المباراة فوراً داخل التطبيق!');
+  }
+
+  async function deleteMatch(id) {
+    await api(`/api/admin/matches/${id}`, { method: 'DELETE' });
+    await refreshAll();
+  }
+
+  async function addTeam() {
+    try {
+      await api('/api/admin/teams', {
+        method: 'POST',
+        body: JSON.stringify({
+          name_ar: document.getElementById('tAr').value,
+          topic_key: document.getElementById('tTopic').value,
+          league: document.getElementById('tLeague').value
+        })
+      });
+      document.getElementById('tAr').value = '';
+      document.getElementById('tTopic').value = '';
+      toast('تمت إضافة الفريق بنجاح');
+      await refreshAll();
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
+  function renderOffers() {
+    document.getElementById('offersList').innerHTML = STATE.offers.map(o => `
+      <div class="host-row">
+        <div>
+          <span class="badge badge-orange">${o.badge_text}</span>
+          <strong style="margin-right:8px;">${o.title}</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${o.subtitle}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteOffer(${o.id})">حذف</button>
+      </div>
+    `).join('');
+  }
+
+  async function addOffer() {
+    try {
+      await api('/api/admin/offers', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: document.getElementById('oTitle').value,
+          badge_text: document.getElementById('oBadge').value,
+          subtitle: document.getElementById('oSub').value,
+          category: document.getElementById('oCat').value,
+          cta_text: document.getElementById('oCtaText').value,
+          cta_url: document.getElementById('oCtaUrl').value
+        })
+      });
+      document.getElementById('oTitle').value = '';
+      document.getElementById('oSub').value = '';
+      toast('تم نشر العرض داخل التطبيق 🔥');
+      await refreshAll();
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
+  async function deleteOffer(id) {
+    await api(`/api/admin/offers/${id}`, { method: 'DELETE' });
+    await refreshAll();
+  }
+
+  function renderNotifications() {
+    document.getElementById('notifsList').innerHTML = STATE.notifications.map(n => `
+      <div class="host-row">
+        <div>
+          <span class="badge badge-gold">${n.target_topic === 'all' ? 'الكل' : n.target_topic}</span>
+          <strong style="margin-right:8px;">${n.title}</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${n.body}</div>
+        </div>
+        <div style="font-size:11px; color:var(--muted);">${new Date(n.created_at).toLocaleString('ar-SA')}</div>
+      </div>
+    `).join('');
+  }
+
+  async function sendNotification() {
+    try {
+      const res = await api('/api/admin/notifications', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: document.getElementById('nTitle').value,
+          body: document.getElementById('nBody').value,
+          target_topic: document.getElementById('nTarget').value,
+          type: document.getElementById('nType').value,
+          channel_keyword: document.getElementById('nChannel').value
+        })
+      });
+      document.getElementById('nTitle').value = '';
+      document.getElementById('nBody').value = '';
+      toast(`🚀 تم إرسال الإشعار بنجاح (وصل فورياً لـ ${res.live_delivered_to} تطبيق متصل)`);
+      await refreshAll();
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
+  function renderSettings() {
+    const s = STATE.settings;
+    document.getElementById('setAllowUserPass').checked = Boolean(s.allow_user_pass);
+    document.getElementById('setAllowCode').checked = Boolean(s.allow_active_code);
+    document.getElementById('setAutoFailover').checked = Boolean(s.auto_failover_enabled);
+    document.getElementById('setAutoRecover').checked = Boolean(s.auto_recover_main_host);
+    document.getElementById('setInterval').value = s.failover_interval_sec || 120;
+    document.getElementById('setWhatsapp').value = s.support_whatsapp || '';
+    document.getElementById('setStoreUrl').value = s.store_url || '';
+    document.getElementById('setMarquee').value = s.marquee_text || '';
+  }
+
+  async function saveSettings() {
+    await api('/api/admin/settings', {
+      method: 'PUT',
+      body: JSON.stringify({
+        allow_user_pass: document.getElementById('setAllowUserPass').checked,
+        allow_active_code: document.getElementById('setAllowCode').checked,
+        auto_failover_enabled: document.getElementById('setAutoFailover').checked,
+        auto_recover_main_host: document.getElementById('setAutoRecover').checked,
+        failover_interval_sec: Number(document.getElementById('setInterval').value),
+        support_whatsapp: document.getElementById('setWhatsapp').value,
+        store_url: document.getElementById('setStoreUrl').value,
+        marquee_text: document.getElementById('setMarquee').value
+      })
+    });
+    toast('تم حفظ إعدادات النظام بنجاح ✅');
+    await refreshAll();
+  }
+
+  if (TOKEN) initApp();
+</script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGIMAX TV PRO — تجربة التطبيق</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #040814;
+      --navy-900: #091128;
+      --navy-800: #111D3E;
+      --orange: #FF6B00;
+      --gold: #D4AF37;
+      --gold-light: #F5D76E;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top center, #13224A 0%, var(--navy-950) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    /* In-App Live Notification Banner */
+    #inAppNotif {
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 640px;
+      background: linear-gradient(135deg, #111D3E, #091128);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #inAppNotif.show { top: 20px; }
+
+    /* Auth Screen */
+    #authScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-box {
+      width: 100%;
+      max-width: 470px;
+      background: rgba(17, 29, 62, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 25px 65px rgba(0,0,0,0.65);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--navy-900);
+      padding: 6px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--orange), #E55A00);
+      color: #fff;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: var(--navy-900);
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), #E55A00); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #B68F21); color: #040814; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
+
+    /* Main Player App */
+    #playerApp { display: none; }
+    header {
+      background: rgba(9, 17, 40, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .host-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px 22px;
+      background: rgba(17, 29, 62, 0.65);
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+      overflow-x: auto;
+    }
+    .nav-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(9, 17, 40, 0.7);
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--orange), #D95300);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px; }
+    .marquee {
+      background: linear-gradient(90deg, rgba(255,107,0,0.16), rgba(212,175,55,0.16));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .offer-card {
+      background: linear-gradient(135deg, rgba(255,107,0,0.16), rgba(17,29,62,0.95));
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .media-card {
+      background: var(--navy-800);
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .media-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,107,0,0.2);
+    }
+    .match-card {
+      background: var(--navy-800);
+      border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .match-card.fav-match {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(90deg, rgba(212,175,55,0.14), rgba(17,29,62,0.95));
+    }
+    /* Video Player Modal */
+    #playerBox {
+      display: none;
+      background: #000;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    #playerBox video { width: 100%; max-height: 460px; background: #000; display: block; }
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--navy-900);
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    /* Team Modal */
+    #teamModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,8,20,0.88);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      background: var(--navy-800);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+    .team-chip {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--navy-900);
+      border: 1.5px solid rgba(148,163,184,0.2);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .team-chip.selected {
+      border-color: var(--gold);
+      background: rgba(255,107,0,0.22);
+      color: var(--gold-light);
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- إشعار منبثق فوري داخل التطبيق (حتى أثناء مشاهدة البث!) -->
+<div id="inAppNotif">
+  <div>
+    <div id="notifTitle" style="font-weight:900; color:var(--gold-light); font-size:15px;"></div>
+    <div id="notifBody" style="font-size:13px; color:#E2E8F0; margin-top:2px;"></div>
+  </div>
+  <div style="display:flex; gap:8px; flex-shrink:0;">
+    <button id="notifWatchBtn" class="btn btn-primary" style="display:none; padding:8px 14px; font-size:12px;">▶️ شاهد الآن</button>
+    <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="hideNotif()">✕</button>
+  </div>
+</div>
+
+<!-- شاشة دخول العميل -->
+<div id="authScreen">
+  <div class="auth-box">
+    <div style="text-align:center;">
+      <svg width="54" height="38" viewBox="0 0 64 46" fill="none">
+        <path d="M6 38L2 12L19 23L32 4L45 23L62 12L58 38H6Z" fill="#D4AF37" stroke="#F5D76E" stroke-width="2"/>
+      </svg>
+      <div style="font-size:26px; font-weight:900;">DIGIMAX <span style="color:var(--orange)">TV PRO</span></div>
+      <div style="font-size:13px; color:var(--gold-light);">مشغل البث الذكي متعدد السيرفرات والهوستات الاحتياطية</div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabCodeBtn" class="tab-btn active" onclick="switchLoginMode('code')">🎟️ كود أكتف فقط</button>
+      <button id="tabCredBtn" class="tab-btn" onclick="switchLoginMode('cred')">👤 مستخدم وباسورد</button>
+    </div>
+
+    <div id="modeCode">
+      <label style="font-size:13px; color:var(--muted);">أدخل كود التفعيل (Active Code)</label>
+      <input id="activeCodeInput" value="DIGI-2026-VIP" placeholder="DIGI-XXXX-XXXX" style="text-align:center; font-weight:800; letter-spacing:1.5px;" />
+      <button class="btn btn-primary" style="width:100%;" onclick="loginWithCode()">⚡ تفعيل والدخول الفوري</button>
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:10px;">
+        كود التجربة الجاهز: <b style="color:var(--gold-light)">DIGI-2026-VIP</b>
+      </p>
+    </div>
+
+    <div id="modeCred" style="display:none;">
+      <label style="font-size:13px; color:var(--muted);">اختر السيرفر</label>
+      <select id="serverSelect"></select>
+      <label style="font-size:13px; color:var(--muted);">اسم المستخدم</label>
+      <input id="credUser" value="demo_user" placeholder="Username" />
+      <label style="font-size:13px; color:var(--muted);">كلمة المرور</label>
+      <input id="credPass" type="password" value="demo_pass" placeholder="Password" />
+      <button class="btn btn-primary" style="width:100%;" onclick="loginWithCreds()">🔐 دخول بالسيرفر المختار</button>
+    </div>
+
+    <p id="authError" style="color:#FCA5A5; text-align:center; font-size:13px; margin-top:12px;"></p>
+    <div style="text-align:center; margin-top:12px;">
+      <a href="/admin" target="_blank" style="color:var(--gold-light); font-size:12px;">🔧 فتح لوحة تحكم المشغل (Admin)</a>
+    </div>
+  </div>
+</div>
+
+<!-- واجهة التطبيق الرئيسية -->
+<div id="playerApp">
+  <header>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-size:22px; font-weight:900;">👑 DIGIMAX <span style="color:var(--orange)">TV PRO</span></span>
+      <span id="hostStatusPill" class="host-pill">● جاري فحص الهوست...</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-gold" style="padding:7px 13px; font-size:12px;" onclick="openTeamModal()">⭐ فريقي المفضل (<span id="favCount">0</span>)</button>
+      <button class="btn btn-outline" style="padding:7px 13px; font-size:12px;" onclick="runClientFailover(true)">🔄 فحص وتبديل الهوست</button>
+      <button class="btn btn-outline" style="padding:7px 13px; font-size:12px;" onclick="logoutPlayer()">خروج</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <button class="nav-pill active" onclick="openView('home', this)">🏠 الرئيسية والعروض</button>
+    <button class="nav-pill" onclick="openView('live', this)">📺 البث المباشر</button>
+    <button class="nav-pill" onclick="openView('movies', this)">🎬 الأفلام (VOD)</button>
+    <button class="nav-pill" onclick="openView('series', this)">🎞️ المسلسلات</button>
+    <button class="nav-pill" onclick="openView('matches', this)">⚽ جدول المباريات</button>
+  </nav>
+
+  <div class="container">
+    <div id="marqueeBar" class="marquee"></div>
+
+    <!-- المشغل المدمج -->
+    <div id="playerBox">
+      <video id="videoEl" controls autoplay playsinline></video>
+      <div class="player-bar">
+        <div>
+          <strong id="nowPlayingTitle" style="color:var(--gold-light);"></strong>
+          <div id="nowPlayingHost" style="font-size:12px; color:var(--muted);"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold" style="padding:7px 12px; font-size:12px;" onclick="runClientFailover(true)">⚡ تبديل لهوست احتياطي</button>
+          <button class="btn btn-outline" style="padding:7px 12px; font-size:12px;" onclick="closePlayer()">إغلاق المشغل</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الرئيسية -->
+    <div id="view-home" class="view active">
+      <h3 style="color:var(--gold-light); margin-top:0;">🔥 العروض والأحداث المهمة</h3>
+      <div id="offersContainer" class="offers-grid"></div>
+
+      <h3 style="color:var(--gold-light);">⚽ أبرز مباريات اليوم (فريقك المفضل أولاً)</h3>
+      <div id="homeMatchesContainer"></div>
+    </div>
+
+    <!-- البث المباشر -->
+    <div id="view-live" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h3 style="color:var(--gold-light); margin:0;">📺 قنوات البث المباشر (تُجلب مباشرة من الهوست العامل)</h3>
+        <input id="liveSearch" placeholder="ابحث عن قناة (مثال: SSC أو beIN)..." style="max-width:300px; margin:0;" oninput="renderLiveChannels()" />
+      </div>
+      <div id="liveGrid" class="cards-grid"></div>
+    </div>
+
+    <!-- الأفلام -->
+    <div id="view-movies" class="view">
+      <h3 style="color:var(--gold-light); margin-top:0;">🎬 مكتبة الأفلام (من الهوست مباشرة)</h3>
+      <div id="moviesGrid" class="cards-grid"></div>
+    </div>
+
+    <!-- المسلسلات -->
+    <div id="view-series" class="view">
+      <h3 style="color:var(--gold-light); margin-top:0;">🎞️ مكتبة المسلسلات (من الهوست مباشرة)</h3>
+      <div id="seriesGrid" class="cards-grid"></div>
+    </div>
+
+    <!-- جدول المباريات -->
+    <div id="view-matches" class="view">
+      <h3 style="color:var(--gold-light); margin-top:0;">⚽ جدول المباريات اليومي والانتقال المباشر للقناة</h3>
+      <div id="fullMatchesContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة اختيار الفريق المفضل -->
+<div id="teamModal">
+  <div class="modal-card">
+    <h3 style="margin:0; color:var(--gold-light);">⭐ اختر فريقك المحبب لتلقي إشعارات مبارياته فورياً</h3>
+    <p style="font-size:13px; color:var(--muted); margin-top:6px;">سيتم تمييز مباريات فرقك في أعلى التطبيق وتنبيهك داخل التطبيق فور بدء المباراة.</p>
+    <div id="teamGrid" class="team-grid"></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="saveFavoriteTeams()">💾 حفظ الفرق المفضلة وتفعيل التنبيهات</button>
+  </div>
+</div>
+
+<script>
+  let BOOTSTRAP = null;
+  let SESSION = null;
+  let ACTIVE_HOST = '';
+  let LIVE_STREAMS = [];
+  let VOD_STREAMS = [];
+  let SERIES_LIST = [];
+  let CONTENT = { matches: [], offers: [], notifications: [], teams: [] };
+  let FAV_TOPICS = JSON.parse(localStorage.getItem('digimax_fav_teams') || '["team_alhilal"]');
+  let hlsInstance = null;
+  let notifEventSource = null;
+
+  async function loadBootstrap() {
+    const res = await fetch('/api/client/bootstrap');
+    BOOTSTRAP = await res.json();
+    document.getElementById('marqueeBar').textContent = '📢 ' + (BOOTSTRAP.marquee_text || 'مرحباً بكم في DIGIMAX TV PRO');
+    document.getElementById('serverSelect').innerHTML = BOOTSTRAP.servers.map(s => `<option value="${s.id}">${s.server_name}</option>`).join('');
+    if (!BOOTSTRAP.allow_active_code) document.getElementById('tabCodeBtn').style.display = 'none';
+    if (!BOOTSTRAP.allow_user_pass) document.getElementById('tabCredBtn').style.display = 'none';
+    if (!BOOTSTRAP.allow_active_code && BOOTSTRAP.allow_user_pass) switchLoginMode('cred');
+  }
+
+  function switchLoginMode(mode) {
+    document.getElementById('modeCode').style.display = mode === 'code' ? 'block' : 'none';
+    document.getElementById('modeCred').style.display = mode === 'cred' ? 'block' : 'none';
+    document.getElementById('tabCodeBtn').classList.toggle('active', mode === 'code');
+    document.getElementById('tabCredBtn').classList.toggle('active', mode === 'cred');
+  }
+
+  async function loginWithCode() {
+    document.getElementById('authError').textContent = '';
+    const code = document.getElementById('activeCodeInput').value.trim();
+    try {
+      const res = await fetch('/api/client/login/active-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, device_id: 'web-browser-tester' })
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      await startSession(json.data);
+    } catch (e) {
+      document.getElementById('authError').textContent = '❌ ' + e.message;
+    }
+  }
+
+  async function loginWithCreds() {
+    document.getElementById('authError').textContent = '';
+    try {
+      const res = await fetch('/api/client/login/credentials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          server_id: document.getElementById('serverSelect').value,
+          username: document.getElementById('credUser').value,
+          password: document.getElementById('credPass').value
+        })
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      await startSession(json.data);
+    } catch (e) {
+      document.getElementById('authError').textContent = '❌ ' + e.message;
+    }
+  }
+
+  async function startSession(sessionData) {
+    SESSION = sessionData;
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('playerApp').style.display = 'block';
+    document.getElementById('favCount').textContent = FAV_TOPICS.length;
+
+    await runClientFailover(false);
+    await loadPanelContent();
+    connectLiveNotifications();
+
+    if (!localStorage.getItem('digimax_fav_picked')) {
+      openTeamModal();
+    }
+  }
+
+  // محرك التبديل الآلي داخل التطبيق (يفحص الهوست الرئيسي ثم الـ 6 الاحتياطية تلقائياً)
+  async function runClientFailover(forceRefreshHosts = false) {
+    const pill = document.getElementById('hostStatusPill');
+    pill.textContent = '🔄 جاري فحص الهوستات والربط الآلي...';
+
+    if (forceRefreshHosts && SESSION) {
+      const latest = await (await fetch(`/api/client/server/${SESSION.server_id}/hosts`)).json();
+      if (latest.success && latest.hosts) {
+        SESSION.hosts = latest.hosts;
+        SESSION.active_host_index = latest.active_host_index;
+      }
+    }
+
+    let working = null;
+    for (let i = 0; i < SESSION.hosts.length; i++) {
+      const candidate = SESSION.hosts[i];
+      try {
+        const res = await fetch('/api/xtream-proxy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ host: candidate, username: SESSION.username, password: SESSION.password })
+        });
+        if (res.ok) {
+          const authJson = await res.json();
+          if (authJson && authJson.user_info && Number(authJson.user_info.auth) === 1) {
+            working = candidate;
+            break;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!working) {
+      pill.style.background = 'rgba(239,68,68,0.2)';
+      pill.style.color = '#FCA5A5';
+      pill.textContent = '❌ جميع الهوستات متوقفة حالياً';
+      return;
+    }
+
+    ACTIVE_HOST = working;
+    pill.style.background = 'rgba(16,185,129,0.16)';
+    pill.style.color = '#6EE7B7';
+    pill.textContent = `● متصل: ${SESSION.server_name} (${working.replace(/^https?:\/\//,'').slice(0,26)})`;
+    await loadMediaFromActiveHost();
+  }
+
+  async function xtreamCall(action) {
+    const res = await fetch('/api/xtream-proxy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ host: ACTIVE_HOST, username: SESSION.username, password: SESSION.password, action })
+    });
+    if (!res.ok) throw new Error('Host failed');
+    return res.json();
+  }
+
+  async function loadMediaFromActiveHost() {
+    try {
+      const [live, vod, series] = await Promise.all([
+        xtreamCall('get_live_streams'),
+        xtreamCall('get_vod_streams'),
+        xtreamCall('get_series')
+      ]);
+      LIVE_STREAMS = Array.isArray(live) ? live : [];
+      VOD_STREAMS = Array.isArray(vod) ? vod : [];
+      SERIES_LIST = Array.isArray(series) ? series : [];
+      renderLiveChannels();
+      renderMovies();
+      renderSeries();
+    } catch (e) {
+      // في حال سقوط الهوست أثناء الجلب -> إعادة تشغيل محرك التبديل الآلي فوراً
+      await runClientFailover(true);
+    }
+  }
+
+  async function loadPanelContent() {
+    const topics = FAV_TOPICS.join(',');
+    const res = await fetch(`/api/client/content?topics=${encodeURIComponent(topics)}`);
+    CONTENT = await res.json();
+    renderOffers();
+    renderMatches();
+  }
+
+  function renderOffers() {
+    document.getElementById('offersContainer').innerHTML = CONTENT.offers.map(o => `
+      <div class="offer-card">
+        <span style="background:var(--orange); color:#fff; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800;">${o.badge_text}</span>
+        <h4 style="margin:10px 0 6px; font-size:17px;">${o.title}</h4>
+        <p style="font-size:13px; color:#CBD5E1; margin:0 0 12px;">${o.subtitle}</p>
+        ${o.cta_url ? `<a href="${o.cta_url}" target="${o.cta_url.startsWith('#') ? '_self' : '_blank'}" onclick="${o.cta_url === '#matches' ? "openView('matches'); return false;" : ''}" class="btn btn-gold" style="padding:7px 14px; font-size:12px;">${o.cta_text}</a>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function renderMatches() {
+    const buildHtml = (list) => list.map(m => {
+      const isFav = FAV_TOPICS.includes(m.home_team_topic) || FAV_TOPICS.includes(m.away_team_topic);
+      return `
+        <div class="match-card ${isFav ? 'fav-match' : ''}">
+          <div>
+            ${isFav ? '<span style="color:var(--gold-light); font-size:12px; font-weight:800;">⭐ مباراة فريقك المفضل</span><br>' : ''}
+            <strong style="font-size:17px;">${m.home_team} <span style="color:var(--orange)">×</span> ${m.away_team}</strong>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+              ${m.league_name} • ${new Date(m.match_time).toLocaleString('ar-SA')} • القناة: <b style="color:var(--gold-light)">${m.channel_keyword}</b>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-weight:900; color:${m.status === 'live' ? '#FCA5A5' : 'var(--muted)'};">
+              ${m.status === 'live' ? '🔴 مباشر ' + m.score : '⏳ قريباً'}
+            </span>
+            <button class="btn btn-primary" style="padding:8px 14px; font-size:12px;" onclick="watchByChannelKeyword('${m.channel_keyword}')">
+              ▶️ شاهد المباراة
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('homeMatchesContainer').innerHTML = buildHtml(CONTENT.matches.slice(0, 3));
+    document.getElementById('fullMatchesContainer').innerHTML = buildHtml(CONTENT.matches);
+  }
+
+  function renderLiveChannels() {
+    const q = (document.getElementById('liveSearch').value || '').toLowerCase();
+    const list = LIVE_STREAMS.filter(c => (c.name || '').toLowerCase().includes(q));
+    document.getElementById('liveGrid').innerHTML = list.map(c => `
+      <div class="media-card" onclick='playMedia(${JSON.stringify(c)}, "live")'>
+        <div style="font-size:26px; margin-bottom:6px;">📺</div>
+        <div style="font-weight:800; font-size:15px;">${c.name}</div>
+        <div style="font-size:12px; color:var(--gold-light); margin-top:4px;">بث مباشر من الهوست</div>
+      </div>
+    `).join('');
+  }
+
+  function renderMovies() {
+    document.getElementById('moviesGrid').innerHTML = VOD_STREAMS.map(v => `
+      <div class="media-card" onclick='playMedia(${JSON.stringify(v)}, "movie")'>
+        <div style="font-size:26px; margin-bottom:6px;">🎬</div>
+        <div style="font-weight:800; font-size:15px;">${v.name}</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">⭐ ${v.rating || '8.5'} • فيلم VOD</div>
+      </div>
+    `).join('');
+  }
+
+  function renderSeries() {
+    document.getElementById('seriesGrid').innerHTML = SERIES_LIST.map(s => `
+      <div class="media-card" onclick='playMedia(${JSON.stringify(s)}, "series")'>
+        <div style="font-size:26px; margin-bottom:6px;">🎞️</div>
+        <div style="font-weight:800; font-size:15px;">${s.name}</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.plot || 'مسلسل متوفر عبر الهوست'}</div>
+      </div>
+    `).join('');
+  }
+
+  function watchByChannelKeyword(keyword) {
+    const found = LIVE_STREAMS.find(c => (c.name || '').toLowerCase().includes(keyword.toLowerCase())) || LIVE_STREAMS[0];
+    if (found) {
+      playMedia(found, 'live');
+    }
+  }
+
+  function playMedia(item, kind) {
+    const box = document.getElementById('playerBox');
+    const video = document.getElementById('videoEl');
+    box.style.display = 'block';
+    document.getElementById('nowPlayingTitle').textContent = '▶️ ' + item.name;
+    document.getElementById('nowPlayingHost').textContent = 'المصدر: ' + ACTIVE_HOST;
+
+    let streamUrl = item.demo_hls;
+    if (!streamUrl) {
+      const cleanHost = ACTIVE_HOST.replace(/\/+$/, '');
+      if (kind === 'live') streamUrl = `${cleanHost}/live/${SESSION.username}/${SESSION.password}/${item.stream_id}.m3u8`;
+      else streamUrl = `${cleanHost}/movie/${SESSION.username}/${SESSION.password}/${item.stream_id}.${item.container_extension || 'mp4'}`;
+    }
+
+    if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+    if (streamUrl.endsWith('.m3u8') && Hls.isSupported()) {
+      hlsInstance = new Hls();
+      hlsInstance.loadSource(streamUrl);
+      hlsInstance.attachMedia(video);
+      hlsInstance.on(Hls.Events.ERROR, (ev, data) => {
+        if (data.fatal) {
+          showInAppNotif({ title: '🔄 جاري التبديل الآلي للهوست الاحتياطي', body: 'انقطع الاتصال بالهوست الحالي وجاري التحويل تلقائياً...' });
+          runClientFailover(true);
+        }
+      });
+    } else {
+      video.src = streamUrl;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closePlayer() {
+    const video = document.getElementById('videoEl');
+    video.pause();
+    if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+    document.getElementById('playerBox').style.display = 'none';
+  }
+
+  function openView(name, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  // اختيار الفريق المفضل
+  function openTeamModal() {
+    const grid = document.getElementById('teamGrid');
+    grid.innerHTML = (CONTENT.teams || BOOTSTRAP.teams || []).map(t => `
+      <div class="team-chip ${FAV_TOPICS.includes(t.topic_key) ? 'selected' : ''}" onclick="toggleFavTeam('${t.topic_key}', this)">
+        <div style="font-size:22px;">${t.badge_emoji}</div>
+        <div>${t.name_ar}</div>
+        <div style="font-size:11px; color:var(--muted);">${t.league}</div>
+      </div>
+    `).join('');
+    document.getElementById('teamModal').style.display = 'flex';
+  }
+
+  function toggleFavTeam(topic, el) {
+    if (FAV_TOPICS.includes(topic)) {
+      FAV_TOPICS = FAV_TOPICS.filter(x => x !== topic);
+      el.classList.remove('selected');
+    } else {
+      FAV_TOPICS.push(topic);
+      el.classList.add('selected');
+    }
+  }
+
+  async function saveFavoriteTeams() {
+    localStorage.setItem('digimax_fav_teams', JSON.stringify(FAV_TOPICS));
+    localStorage.setItem('digimax_fav_picked', '1');
+    document.getElementById('favCount').textContent = FAV_TOPICS.length;
+    document.getElementById('teamModal').style.display = 'none';
+    await loadPanelContent();
+    connectLiveNotifications();
+    showInAppNotif({ title: '⭐ تم حفظ فرقك المفضلة', body: 'ستصلك إشعارات المباريات فوراً داخل التطبيق!' });
+  }
+
+  // نظام الإشعارات الفورية داخل التطبيق (SSE Live Stream)
+  function connectLiveNotifications() {
+    if (notifEventSource) notifEventSource.close();
+    const topics = FAV_TOPICS.join(',');
+    notifEventSource = new EventSource(`/api/client/notifications/stream?topics=${encodeURIComponent(topics)}`);
+    notifEventSource.onmessage = (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.event === 'notification' && msg.notification) {
+          showInAppNotif(msg.notification);
+          loadPanelContent();
+        }
+      } catch (_) {}
+    };
+  }
+
+  let notifTimer = null;
+  function showInAppNotif(notif) {
+    document.getElementById('notifTitle').textContent = notif.title;
+    document.getElementById('notifBody').textContent = notif.body;
+    const watchBtn = document.getElementById('notifWatchBtn');
+    if (notif.channel_keyword) {
+      watchBtn.style.display = 'inline-flex';
+      watchBtn.onclick = () => { hideNotif(); watchByChannelKeyword(notif.channel_keyword); };
+    } else {
+      watchBtn.style.display = 'none';
+    }
+    const el = document.getElementById('inAppNotif');
+    el.classList.add('show');
+    if (notifTimer) clearTimeout(notifTimer);
+    notifTimer = setTimeout(hideNotif, 10000);
+  }
+
+  function hideNotif() {
+    document.getElementById('inAppNotif').classList.remove('show');
+  }
+
+  function logoutPlayer() {
+    closePlayer();
+    if (notifEventSource) notifEventSource.close();
+    document.getElementById('playerApp').style.display = 'none';
+    document.getElementById('authScreen').style.display = 'flex';
+  }
+
+  loadBootstrap();
+</script>
+</body>
+</html>

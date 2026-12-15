@@ -1,0 +1,28 @@
+name: digimax_tv_pro
+description: DIGIMAX TV PRO - Smart IPTV Player with Separate Admin Panel, 7-Host Auto-Failover & Match Notifications.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.2
+  encrypt: ^5.0.3
+  shared_preferences: ^2.3.2
+  video_player: ^2.9.2
+  chewie: ^1.8.5
+  url_launcher: ^6.3.1
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: digimax-tv-pro-panel
+    runtime: node
+    rootDir: admin-panel-backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: digimax2026
+      - key: AES_SECRET_KEY
+        value: DIGIMAX_TV_PRO_SECRET_KEY_32BYTE
